@@ -38,10 +38,10 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    prism (2.2.0-arm64-darwin)
-    prism (2.2.0-x64-mingw-ucrt)
-    prism (2.2.0-x86_64-darwin)
-    prism (2.2.0-x86_64-linux-gnu)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x64-mingw-ucrt)
+    prism (2.3.0-x86_64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
     qbash (0.8.4)
       backtrace (> 0)
       elapsed (> 0)
@@ -54,7 +54,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
