@@ -355,7 +355,8 @@ class Zache
   # @return [Boolean] True if the key exists and is expired
   def overdue?(key)
     rec = @hash[key]
-    !rec.nil? && rec[:lifetime] && rec[:start] < Time.now - rec[:lifetime]
+    return false unless rec && rec[:lifetime]
+    rec[:start] < Time.now - rec[:lifetime]
   end
 
   # Executes a block within a synchronized context if sync is enabled.
