@@ -262,6 +262,18 @@ class ZacheTest < Minitest::Test
     assert_same(false, Zache.new.locked?(:missing))
   end
 
+  def test_expired_returns_boolean
+    cache = Zache.new
+    assert_same(false, cache.expired?(:missing))
+    cache.get(:token, lifetime: nil) { 'sample' }
+    assert_same(false, cache.expired?(:token))
+    cache.put(:fresh, 'value', lifetime: 60)
+    cache.put(:stale, 'value', lifetime: 0.01)
+    assert_same(false, cache.expired?(:fresh))
+    sleep(0.1)
+    assert_same(true, cache.expired?(:stale))
+  end
+
   def test_returns_dirty_result
     z = Zache.new(dirty: true)
     z.get(:x, lifetime: 0) { 1 }
